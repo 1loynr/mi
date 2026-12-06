@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issam — MIMOSA SERVICE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-top: #05162b;
+      --bg-mid: #082342;
+      --bg-bot: #030e1c;
+      --card-surface: rgba(8, 30, 56, 0.90);
+      --gold-soft: #ffd41f;
+      --gold-deep: #e0b000;
+      --frost-ink: #f4f7fa;
+      --muted-ink: #a3b8cc;
+      --btn-surface: #0c2c52;
+      --btn-hover: #133b6b;
+      --border-soft: rgba(255, 212, 31, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--frost-ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(255, 212, 31, 0.16), transparent 38%),
+        radial-gradient(circle at 86% 20%, rgba(30, 105, 185, 0.22), transparent 40%),
+        radial-gradient(circle at 80% 84%, rgba(255, 212, 31, 0.14), transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(20, 75, 140, 0.25), transparent 38%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    }
+
+    .service-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .service-item {
+      position: absolute;
+      opacity: 0.20;
+    }
+
+    .item-1 { top: -14px; left: -20px; width: 175px; transform: rotate(-14deg); }
+    .item-2 { top: 6%; right: -22px; width: 165px; transform: rotate(16deg); }
+    .item-3 { bottom: 5%; left: -18px; width: 170px; transform: rotate(12deg); }
+    .item-4 { bottom: -16px; right: -18px; width: 180px; transform: rotate(-15deg); }
+    .item-5 { top: 44%; left: 3%; width: 100px; opacity: 0.15; transform: rotate(-8deg); }
+    .item-6 { top: 32%; right: 4%; width: 100px; opacity: 0.15; transform: rotate(10deg); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 30px 22px 26px;
+      border-radius: 26px;
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 212, 31, 0.22);
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 3.2px;
+      line-height: 1.15;
+      color: var(--frost-ink);
+      text-indent: 3.2px;
+    }
+
+    .brand-underline {
+      width: 84px;
+      height: 2px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), var(--gold-deep), transparent);
+      border-radius: 999px;
+    }
+
+    .avatar-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffe259, #e0b000, #ffd41f);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #082342;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--frost-ink);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--btn-surface);
+      color: var(--frost-ink);
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .link-card:hover {
+      background: var(--btn-hover);
+      border-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .link-card i.icon {
+      font-size: 1.3rem;
+      width: 26px;
+      text-align: center;
+    }
+
+    .phone-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .whatsapp i.icon  { color: #36b368; }
+    .phone i.icon     { color: #ffd41f; }
+    .instagram i.icon { color: #f77737; }
+    .location i.icon  { color: #ffd41f; }
+    .vcard i.icon     { color: #ffe259; }
+
+    .arrow {
+      color: var(--muted-ink);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+      color: var(--frost-ink);
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      color: var(--frost-ink);
+      background: rgba(255, 212, 31, 0.18);
+      border: 1px solid rgba(255, 212, 31, 0.36);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="service-layer" aria-hidden="true">
+    <svg class="service-item item-1" viewBox="0 0 160 180" fill="none">
+      <rect x="42" y="20" width="76" height="140" rx="16" stroke="#ffffff" stroke-width="3.2"/>
+      <line x1="70" y1="34" x2="90" y2="34" stroke="#ffd41f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="80" cy="144" r="5" fill="#ffd41f"/>
+    </svg>
+
+    <svg class="service-item item-2" viewBox="0 0 160 160" fill="none">
+      <circle cx="80" cy="80" r="46" stroke="#ffd41f" stroke-width="3"/>
+      <path d="M56 80L72 96L106 62" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="service-item item-3" viewBox="0 0 160 160" fill="none">
+      <rect x="36" y="24" width="88" height="112" rx="12" stroke="#ffd41f" stroke-width="3"/>
+      <line x1="56" y1="54" x2="104" y2="54" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="56" y1="78" x2="104" y2="78" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="56" y1="102" x2="88" y2="102" stroke="#ffd41f" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="service-item item-4" viewBox="0 0 160 180" fill="none">
+      <rect x="42" y="20" width="76" height="140" rx="16" stroke="#ffd41f" stroke-width="3.2"/>
+      <circle cx="80" cy="88" r="22" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="4 4"/>
+    </svg>
+
+    <svg class="service-item item-5" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="34" stroke="#ffd41f" stroke-width="2.6"/>
+      <circle cx="60" cy="60" r="16" stroke="#ffffff" stroke-width="2"/>
+    </svg>
+
+    <svg class="service-item item-6" viewBox="0 0 120 120" fill="none">
+      <rect x="28" y="20" width="64" height="80" rx="12" stroke="#ffffff" stroke-width="2.6"/>
+      <line x1="48" y1="34" x2="72" y2="34" stroke="#ffd41f" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-eyebrow">MIMOSA SERVICE</div>
+      <div class="brand-logo">Issam</div>
+      <div class="brand-underline"></div>
+    </div>
+
+    <div class="avatar-wrapper">
+      <img src="./M.jpg" alt="Issam — MIMOSA SERVICE" class="avatar" />
+    </div>
+
+    <h1>Issam</h1>
+    <p class="subtitle">MIMOSA SERVICE</p>
+
+    <div class="links">
+      <a href="https://wa.me/212662336140" target="_blank" rel="noopener noreferrer" class="link-card whatsapp">
+        <div class="link-content">
+          <i class="fab fa-whatsapp icon"></i>
+          <div>
+            <span>Discuter sur WhatsApp</span>
+            <span class="phone-sub">0662336140</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="tel:0537368751" class="link-card phone" title="Appuyer pour appeler">
+        <div class="link-content">
+          <i class="fas fa-phone icon"></i>
+          <div>
+            <span>Téléphone Fixe</span>
+            <span class="phone-sub">0537368751</span>
+          </div>
+        </div>
+        <span class="badge-pill">Appeler</span>
+      </a>
+
+      <a href="https://www.instagram.com/mimosa.service?evlk=aDZmenE4YWM5ZnFj" target="_blank" rel="noopener noreferrer" class="link-card instagram">
+        <div class="link-content">
+          <i class="fab fa-instagram icon"></i>
+          <div>
+            <span>Instagram</span>
+            <span class="phone-sub">@mimosa.service</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://maps.app.goo.gl/v6cRhm1Lqcso6xeAA?g_st=ac" target="_blank" rel="noopener noreferrer" class="link-card location">
+        <div class="link-content">
+          <i class="fas fa-location-dot icon"></i>
+          <div>
+            <span>Localisation</span>
+            <span class="phone-sub">Google Maps — MIMOSA SERVICE</span>
+          </div>
+        </div>
+        <span class="badge-pill">Maps</span>
+      </a>
+
+      <a href="./mimosa-service-issam.vcf" download="mimosa-service-issam.vcf" class="link-card vcard">
+        <div class="link-content">
+          <i class="fas fa-address-card icon"></i>
+          <div>
+            <span>Enregistrer le contact</span>
+            <span class="phone-sub">Issam — MIMOSA SERVICE</span>
+          </div>
+        </div>
+        <span class="badge-pill">Carte VCF</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
